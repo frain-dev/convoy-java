@@ -38,6 +38,7 @@ class DeliveryAttemptsApiContractTest {
     private final AtomicReference<String> requestAuth = new AtomicReference<>();
     private HttpServer server;
     private DeliveryAttemptsApi api;
+    private EventDeliveriesApi eventDeliveries;
 
     @BeforeEach
     void startServer() throws Exception {
@@ -59,6 +60,7 @@ class DeliveryAttemptsApiContractTest {
         client.updateBaseUri("http://127.0.0.1:" + server.getAddress().getPort() + "/api");
         client.setRequestInterceptor(b -> b.header("Authorization", "Bearer test-key"));
         api = new DeliveryAttemptsApi(client);
+        eventDeliveries = new EventDeliveriesApi(client);
     }
 
     @AfterEach
@@ -69,17 +71,17 @@ class DeliveryAttemptsApiContractTest {
     @Test
     void defaultResponseIsATypedArrayAndOmitsOptionalQueryParameters() throws Exception {
         responseData.set(ATTEMPTS);
-        GetDeliveryAttempts200Response response = api.getDeliveryAttempts("proj-1", "delivery-1", null, null);
+        GetDeliveryAttempts200Response response = api.getDeliveryAttempts("proj-1", "delivery-1");
 
         assertRequest();
         assertNull(requestUri.get().getRawQuery());
-        DeliveryAttemptList attempts = assertInstanceOf(DeliveryAttemptList.class, response.getData().getActualInstance());
+        DeliveryAttemptList attempts = assertInstanceOf(DeliveryAttemptList.class, response.getData());
         assertEquals(2, attempts.size());
         assertInstanceOf(DatastoreDeliveryAttempt.class, attempts.get(0));
         assertEquals("attempt-1", attempts.get(0).getUid());
         assertEquals("attempt-2", attempts.get(1).getUid());
         assertEquals("500", attempts.get(1).getHttpStatus());
-        assertEquals(attempts, response.getData().getDeliveryAttemptList());
+        assertNull(response.getPage());
         assertRoundTrip(response, true);
     }
 
@@ -89,7 +91,7 @@ class DeliveryAttemptsApiContractTest {
 
         assertRequest();
         assertEquals("paginated=false", requestUri.get().getRawQuery());
-        assertTrue(response.getData().getDeliveryAttemptList().isEmpty());
+        assertTrue(response.getData().isEmpty());
         assertRoundTrip(response, true);
     }
 
@@ -101,11 +103,12 @@ class DeliveryAttemptsApiContractTest {
         assertRequest();
         assertEquals("paginated=true&before=cursor%2Fwith%2Bsymbols%3D", requestUri.get().getRawQuery());
         GetDeliveryAttempts200ResponseAllOfDataOneOf page = assertInstanceOf(
-                GetDeliveryAttempts200ResponseAllOfDataOneOf.class, response.getData().getActualInstance());
+                GetDeliveryAttempts200ResponseAllOfDataOneOf.class, response.getPage());
         assertEquals(2, page.getContent().size());
         assertInstanceOf(DatastoreDeliveryAttempt.class, page.getContent().get(0));
         assertEquals("attempt-1", page.getContent().get(0).getUid());
         assertEquals("older-attempt", page.getNextCursor());
+        assertEquals(page.getContent(), response.getData());
         assertRoundTrip(response, false);
     }
 
@@ -117,7 +120,7 @@ class DeliveryAttemptsApiContractTest {
         assertRequest();
         assertEquals("paginated=true", requestUri.get().getRawQuery());
         GetDeliveryAttempts200ResponseAllOfDataOneOf page =
-                response.getData().getGetDeliveryAttempts200ResponseAllOfDataOneOf();
+                response.getPage();
         assertTrue(page.getContent().isEmpty());
         assertEquals("", page.getNextCursor());
         assertRoundTrip(response, false);
@@ -138,6 +141,25 @@ class DeliveryAttemptsApiContractTest {
         assertThrows(ApiException.class, () -> api.getDeliveryAttempts("proj-1", "delivery-1", null, null));
     }
 
+    @Test
+    void explicitNullDataRemainsNull() throws Exception {
+        responseData.set("null");
+        GetDeliveryAttempts200Response response = api.getDeliveryAttempts("proj-1", "delivery-1");
+        assertNull(response.getData());
+        assertNull(response.getPage());
+    }
+
+    @Test
+    void legacyBatchRetrySendsPaginationAndNoNewFilters() throws Exception {
+        responseData.set("null");
+        eventDeliveries.batchRetryEventDelivery("proj-1", null, null, null, null, null,
+                null, "cursor", 25, null, null, null, null, null, null);
+
+        assertEquals("POST", requestMethod.get());
+        assertEquals("/api/v1/projects/proj-1/eventdeliveries/batchretry", requestUri.get().getPath());
+        assertEquals("next_page_cursor=cursor&perPage=25", requestUri.get().getRawQuery());
+    }
+
     private void assertRequest() {
         assertEquals("GET", requestMethod.get());
         assertEquals(PATH, requestUri.get().getPath());
@@ -149,7 +171,8 @@ class DeliveryAttemptsApiContractTest {
         JsonNode data = mapper.readTree(serialized).path("data");
         assertEquals(isArray, data.isArray());
         GetDeliveryAttempts200Response reparsed = mapper.readValue(serialized, GetDeliveryAttempts200Response.class);
-        assertEquals(response.getData().getActualInstance(), reparsed.getData().getActualInstance());
+        assertEquals(response.getData(), reparsed.getData());
+        assertEquals(response.getPage(), reparsed.getPage());
         if (!isArray) {
             assertEquals(mapper.readTree(responseData.get()).path("next_cursor"), data.path("next_cursor"));
         }

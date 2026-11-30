@@ -300,6 +300,14 @@ public class DeliveryAttemptsApi {
     return localVarRequestBuilder;
   }
 
+  public GetDeliveryAttempts200Response getDeliveryAttempts(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID) throws ApiException {
+    return getDeliveryAttempts(projectID, eventDeliveryID, null, null);
+  }
+
+  public GetDeliveryAttempts200Response getDeliveryAttempts(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID, Map<String, String> headers) throws ApiException {
+    return getDeliveryAttempts(projectID, eventDeliveryID, null, null, headers);
+  }
+
   /**
    * List delivery attempts
    * This endpoint fetches an app message&#39;s delivery attempts Default: latest ten attempts as an array. With paginated&#x3D;true: content and next_cursor. Pass next_cursor as before for older history; empty means last page. Pages are oldest first.
@@ -328,6 +336,14 @@ public class DeliveryAttemptsApi {
   public GetDeliveryAttempts200Response getDeliveryAttempts(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID, @jakarta.annotation.Nullable Boolean paginated, @jakarta.annotation.Nullable String before, Map<String, String> headers) throws ApiException {
     ApiResponse<GetDeliveryAttempts200Response> localVarResponse = getDeliveryAttemptsWithHttpInfo(projectID, eventDeliveryID, paginated, before, headers);
     return localVarResponse.getData();
+  }
+
+  public ApiResponse<GetDeliveryAttempts200Response> getDeliveryAttemptsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID) throws ApiException {
+    return getDeliveryAttemptsWithHttpInfo(projectID, eventDeliveryID, null, null);
+  }
+
+  public ApiResponse<GetDeliveryAttempts200Response> getDeliveryAttemptsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID, Map<String, String> headers) throws ApiException {
+    return getDeliveryAttemptsWithHttpInfo(projectID, eventDeliveryID, null, null, headers);
   }
 
   /**

@@ -19,13 +19,16 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.getconvoy.models.GetDeliveryAttempts200ResponseAllOfData;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -50,7 +53,10 @@ public class GetDeliveryAttempts200Response {
 
   public static final String JSON_PROPERTY_DATA = "data";
   @jakarta.annotation.Nullable
-  private GetDeliveryAttempts200ResponseAllOfData data;
+  private List<DatastoreDeliveryAttempt> data = new ArrayList<>();
+
+  @jakarta.annotation.Nullable
+  private GetDeliveryAttempts200ResponseAllOfDataOneOf page;
 
   public GetDeliveryAttempts200Response() { 
   }
@@ -103,29 +109,56 @@ public class GetDeliveryAttempts200Response {
   }
 
 
-  public GetDeliveryAttempts200Response data(@jakarta.annotation.Nullable GetDeliveryAttempts200ResponseAllOfData data) {
-    this.data = data;
+  public GetDeliveryAttempts200Response data(@jakarta.annotation.Nullable List<DatastoreDeliveryAttempt> data) {
+    setData(data);
     return this;
   }
 
-  /**
-   * Get data
-   * @return data
-   */
+  public GetDeliveryAttempts200Response addDataItem(DatastoreDeliveryAttempt dataItem) {
+    if (getData() == null) {
+      setData(new ArrayList<>());
+    }
+    getData().add(dataItem);
+    return this;
+  }
+
+  /** Returns attempts for either wire format. Use getPage() for the cursor. */
   @jakarta.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public GetDeliveryAttempts200ResponseAllOfData getData() {
-    return data;
+  @JsonIgnore
+  public List<DatastoreDeliveryAttempt> getData() {
+    return page == null ? data : page.getContent();
   }
 
-
-  @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setData(@jakarta.annotation.Nullable GetDeliveryAttempts200ResponseAllOfData data) {
+  @JsonIgnore
+  public void setData(@jakarta.annotation.Nullable List<DatastoreDeliveryAttempt> data) {
     this.data = data;
+    this.page = null;
   }
 
+  /** Returns pagination details when the server returned a page. */
+  @jakarta.annotation.Nullable
+  @JsonIgnore
+  public GetDeliveryAttempts200ResponseAllOfDataOneOf getPage() {
+    return page;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  private Object getWireData() {
+    return page == null ? data : page;
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
+  private void setWireData(@jakarta.annotation.Nullable GetDeliveryAttempts200ResponseAllOfData wireData) {
+    if (wireData == null) {
+      setData(null);
+    } else if (wireData.getActualInstance() instanceof GetDeliveryAttempts200ResponseAllOfDataOneOf) {
+      this.data = null;
+      this.page = wireData.getGetDeliveryAttempts200ResponseAllOfDataOneOf();
+    } else {
+      setData(wireData.getDeliveryAttemptList());
+    }
+  }
 
   /**
    * Return true if this GetDeliveryAttempts_200_response object is equal to o.
@@ -141,12 +174,12 @@ public class GetDeliveryAttempts200Response {
     GetDeliveryAttempts200Response getDeliveryAttempts200Response = (GetDeliveryAttempts200Response) o;
     return Objects.equals(this.message, getDeliveryAttempts200Response.message) &&
         Objects.equals(this.status, getDeliveryAttempts200Response.status) &&
-        Objects.equals(this.data, getDeliveryAttempts200Response.data);
+        Objects.equals(this.getWireData(), getDeliveryAttempts200Response.getWireData());
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(message, status, data);
+    return Objects.hash(message, status, getWireData());
   }
 
   @Override
@@ -155,7 +188,7 @@ public class GetDeliveryAttempts200Response {
     sb.append("class GetDeliveryAttempts200Response {\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
-    sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    data: ").append(toIndentedString(getWireData())).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -212,7 +245,12 @@ public class GetDeliveryAttempts200Response {
 
     // add `data` to the URL query string
     if (getData() != null) {
-      joiner.add(getData().toUrlQueryString(prefix + "data" + suffix));
+      for (int i = 0; i < getData().size(); i++) {
+        if (getData().get(i) != null) {
+          joiner.add(getData().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdata%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     return joiner.toString();

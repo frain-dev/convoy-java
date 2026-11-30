@@ -159,7 +159,7 @@ public class GetDeliveryAttempts200ResponseAllOfData extends AbstractOpenApiSche
          */
         @Override
         public GetDeliveryAttempts200ResponseAllOfData getNullValue(DeserializationContext ctxt) throws JsonMappingException {
-            throw new JsonMappingException(ctxt.getParser(), "GetDeliveryAttempts200ResponseAllOfData cannot be null");
+            return null;
         }
     }
 

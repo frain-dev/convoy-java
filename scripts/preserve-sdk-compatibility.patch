@@ -1,0 +1,345 @@
+diff --git a/src/main/java/com/getconvoy/api/DeliveryAttemptsApi.java b/src/main/java/com/getconvoy/api/DeliveryAttemptsApi.java
+index a750f6e..f960c18 100644
+--- a/src/main/java/com/getconvoy/api/DeliveryAttemptsApi.java
++++ b/src/main/java/com/getconvoy/api/DeliveryAttemptsApi.java
+@@ -300,6 +300,14 @@ public class DeliveryAttemptsApi {
+     return localVarRequestBuilder;
+   }
+ 
++  public GetDeliveryAttempts200Response getDeliveryAttempts(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID) throws ApiException {
++    return getDeliveryAttempts(projectID, eventDeliveryID, null, null);
++  }
++
++  public GetDeliveryAttempts200Response getDeliveryAttempts(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID, Map<String, String> headers) throws ApiException {
++    return getDeliveryAttempts(projectID, eventDeliveryID, null, null, headers);
++  }
++
+   /**
+    * List delivery attempts
+    * This endpoint fetches an app message&#39;s delivery attempts Default: latest ten attempts as an array. With paginated&#x3D;true: content and next_cursor. Pass next_cursor as before for older history; empty means last page. Pages are oldest first.
+@@ -330,6 +338,14 @@ public class DeliveryAttemptsApi {
+     return localVarResponse.getData();
+   }
+ 
++  public ApiResponse<GetDeliveryAttempts200Response> getDeliveryAttemptsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID) throws ApiException {
++    return getDeliveryAttemptsWithHttpInfo(projectID, eventDeliveryID, null, null);
++  }
++
++  public ApiResponse<GetDeliveryAttempts200Response> getDeliveryAttemptsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nonnull String eventDeliveryID, Map<String, String> headers) throws ApiException {
++    return getDeliveryAttemptsWithHttpInfo(projectID, eventDeliveryID, null, null, headers);
++  }
++
+   /**
+    * List delivery attempts
+    * This endpoint fetches an app message&#39;s delivery attempts Default: latest ten attempts as an array. With paginated&#x3D;true: content and next_cursor. Pass next_cursor as before for older history; empty means last page. Pages are oldest first.
+diff --git a/src/main/java/com/getconvoy/api/EventDeliveriesApi.java b/src/main/java/com/getconvoy/api/EventDeliveriesApi.java
+index 1048252..e1174e2 100644
+--- a/src/main/java/com/getconvoy/api/EventDeliveriesApi.java
++++ b/src/main/java/com/getconvoy/api/EventDeliveriesApi.java
+@@ -165,6 +165,14 @@ public class EventDeliveriesApi {
+     return file;
+   }
+ 
++  public GetProjects400Response batchRetryEventDelivery(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId) throws ApiException {
++    return batchRetryEventDelivery(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId);
++  }
++
++  public GetProjects400Response batchRetryEventDelivery(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId, Map<String, String> headers) throws ApiException {
++    return batchRetryEventDelivery(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId, headers);
++  }
++
+   /**
+    * Batch retry event delivery
+    * This endpoint batch retries multiple event deliveries at once.
+@@ -223,6 +231,14 @@ public class EventDeliveriesApi {
+     return localVarResponse.getData();
+   }
+ 
++  public ApiResponse<GetProjects400Response> batchRetryEventDeliveryWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId) throws ApiException {
++    return batchRetryEventDeliveryWithHttpInfo(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId);
++  }
++
++  public ApiResponse<GetProjects400Response> batchRetryEventDeliveryWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId, Map<String, String> headers) throws ApiException {
++    return batchRetryEventDeliveryWithHttpInfo(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId, headers);
++  }
++
+   /**
+    * Batch retry event delivery
+    * This endpoint batch retries multiple event deliveries at once.
+@@ -530,6 +546,14 @@ public class EventDeliveriesApi {
+     return localVarRequestBuilder;
+   }
+ 
++  public GetEventDeliveriesPaged200Response getEventDeliveriesPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId) throws ApiException {
++    return getEventDeliveriesPaged(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId);
++  }
++
++  public GetEventDeliveriesPaged200Response getEventDeliveriesPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId, Map<String, String> headers) throws ApiException {
++    return getEventDeliveriesPaged(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId, headers);
++  }
++
+   /**
+    * List all event deliveries
+    * This endpoint retrieves all event deliveries paginated.
+@@ -588,6 +612,14 @@ public class EventDeliveriesApi {
+     return localVarResponse.getData();
+   }
+ 
++  public ApiResponse<GetEventDeliveriesPaged200Response> getEventDeliveriesPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId) throws ApiException {
++    return getEventDeliveriesPagedWithHttpInfo(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId);
++  }
++
++  public ApiResponse<GetEventDeliveriesPaged200Response> getEventDeliveriesPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String eventId, @jakarta.annotation.Nullable String eventType, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable String startDate, @jakarta.annotation.Nullable List<String> status, @jakarta.annotation.Nullable String subscriptionId, Map<String, String> headers) throws ApiException {
++    return getEventDeliveriesPagedWithHttpInfo(projectID, direction, endDate, endpointId, eventId, eventType, idempotencyKey, null, null, nextPageCursor, perPage, prevPageCursor, query, sort, null, startDate, status, subscriptionId, headers);
++  }
++
+   /**
+    * List all event deliveries
+    * This endpoint retrieves all event deliveries paginated.
+diff --git a/src/main/java/com/getconvoy/api/EventsApi.java b/src/main/java/com/getconvoy/api/EventsApi.java
+index f46aac7..86d2d9a 100644
+--- a/src/main/java/com/getconvoy/api/EventsApi.java
++++ b/src/main/java/com/getconvoy/api/EventsApi.java
+@@ -171,6 +171,14 @@ public class EventsApi {
+     return file;
+   }
+ 
++  public BatchReplayEvents200Response batchReplayEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
++    return batchReplayEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
++  }
++
++  public BatchReplayEvents200Response batchReplayEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
++    return batchReplayEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
++  }
++
+   /**
+    * Batch replay events
+    * This endpoint replays multiple events at once.
+@@ -223,6 +231,14 @@ public class EventsApi {
+     return localVarResponse.getData();
+   }
+ 
++  public ApiResponse<BatchReplayEvents200Response> batchReplayEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
++    return batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
++  }
++
++  public ApiResponse<BatchReplayEvents200Response> batchReplayEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
++    return batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
++  }
++
+   /**
+    * Batch replay events
+    * This endpoint replays multiple events at once.
+@@ -386,6 +402,14 @@ public class EventsApi {
+     return localVarRequestBuilder;
+   }
+ 
++  public CountAffectedEvents200Response countAffectedEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
++    return countAffectedEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
++  }
++
++  public CountAffectedEvents200Response countAffectedEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
++    return countAffectedEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
++  }
++
+   /**
+    * Count events matching batch replay filters
+    * This endpoint returns how many events would be affected by a batch replay with the given filters.
+@@ -438,6 +462,14 @@ public class EventsApi {
+     return localVarResponse.getData();
+   }
+ 
++  public ApiResponse<CountAffectedEvents200Response> countAffectedEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
++    return countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
++  }
++
++  public ApiResponse<CountAffectedEvents200Response> countAffectedEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
++    return countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
++  }
++
+   /**
+    * Count events matching batch replay filters
+    * This endpoint returns how many events would be affected by a batch replay with the given filters.
+@@ -1256,6 +1288,14 @@ public class EventsApi {
+     return localVarRequestBuilder;
+   }
+ 
++  public GetEventsPaged200Response getEventsPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
++    return getEventsPaged(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
++  }
++
++  public GetEventsPaged200Response getEventsPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
++    return getEventsPaged(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
++  }
++
+   /**
+    * List all events
+    * This endpoint fetches app events with pagination
+@@ -1308,6 +1348,14 @@ public class EventsApi {
+     return localVarResponse.getData();
+   }
+ 
++  public ApiResponse<GetEventsPaged200Response> getEventsPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
++    return getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
++  }
++
++  public ApiResponse<GetEventsPaged200Response> getEventsPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
++    return getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
++  }
++
+   /**
+    * List all events
+    * This endpoint fetches app events with pagination
+diff --git a/src/main/java/com/getconvoy/models/GetDeliveryAttempts200Response.java b/src/main/java/com/getconvoy/models/GetDeliveryAttempts200Response.java
+index e247e66..1ecbf4f 100644
+--- a/src/main/java/com/getconvoy/models/GetDeliveryAttempts200Response.java
++++ b/src/main/java/com/getconvoy/models/GetDeliveryAttempts200Response.java
+@@ -19,13 +19,16 @@ import java.util.StringJoiner;
+ import java.util.Objects;
+ import java.util.Map;
+ import java.util.HashMap;
++import com.fasterxml.jackson.annotation.JsonIgnore;
+ import com.fasterxml.jackson.annotation.JsonInclude;
+ import com.fasterxml.jackson.annotation.JsonProperty;
+ import com.fasterxml.jackson.annotation.JsonCreator;
+ import com.fasterxml.jackson.annotation.JsonTypeName;
+ import com.fasterxml.jackson.annotation.JsonValue;
+ import com.getconvoy.models.GetDeliveryAttempts200ResponseAllOfData;
++import java.util.ArrayList;
+ import java.util.Arrays;
++import java.util.List;
+ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+ 
+ 
+@@ -50,7 +53,10 @@ public class GetDeliveryAttempts200Response {
+ 
+   public static final String JSON_PROPERTY_DATA = "data";
+   @jakarta.annotation.Nullable
+-  private GetDeliveryAttempts200ResponseAllOfData data;
++  private List<DatastoreDeliveryAttempt> data = new ArrayList<>();
++
++  @jakarta.annotation.Nullable
++  private GetDeliveryAttempts200ResponseAllOfDataOneOf page;
+ 
+   public GetDeliveryAttempts200Response() { 
+   }
+@@ -103,29 +109,56 @@ public class GetDeliveryAttempts200Response {
+   }
+ 
+ 
+-  public GetDeliveryAttempts200Response data(@jakarta.annotation.Nullable GetDeliveryAttempts200ResponseAllOfData data) {
+-    this.data = data;
++  public GetDeliveryAttempts200Response data(@jakarta.annotation.Nullable List<DatastoreDeliveryAttempt> data) {
++    setData(data);
+     return this;
+   }
+ 
+-  /**
+-   * Get data
+-   * @return data
+-   */
++  public GetDeliveryAttempts200Response addDataItem(DatastoreDeliveryAttempt dataItem) {
++    if (getData() == null) {
++      setData(new ArrayList<>());
++    }
++    getData().add(dataItem);
++    return this;
++  }
++
++  /** Returns attempts for either wire format. Use getPage() for the cursor. */
+   @jakarta.annotation.Nullable
+-  @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
+-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+-  public GetDeliveryAttempts200ResponseAllOfData getData() {
+-    return data;
++  @JsonIgnore
++  public List<DatastoreDeliveryAttempt> getData() {
++    return page == null ? data : page.getContent();
+   }
+ 
++  @JsonIgnore
++  public void setData(@jakarta.annotation.Nullable List<DatastoreDeliveryAttempt> data) {
++    this.data = data;
++    this.page = null;
++  }
++
++  /** Returns pagination details when the server returned a page. */
++  @jakarta.annotation.Nullable
++  @JsonIgnore
++  public GetDeliveryAttempts200ResponseAllOfDataOneOf getPage() {
++    return page;
++  }
+ 
+   @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
+   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+-  public void setData(@jakarta.annotation.Nullable GetDeliveryAttempts200ResponseAllOfData data) {
+-    this.data = data;
++  private Object getWireData() {
++    return page == null ? data : page;
+   }
+ 
++  @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
++  private void setWireData(@jakarta.annotation.Nullable GetDeliveryAttempts200ResponseAllOfData wireData) {
++    if (wireData == null) {
++      setData(null);
++    } else if (wireData.getActualInstance() instanceof GetDeliveryAttempts200ResponseAllOfDataOneOf) {
++      this.data = null;
++      this.page = wireData.getGetDeliveryAttempts200ResponseAllOfDataOneOf();
++    } else {
++      setData(wireData.getDeliveryAttemptList());
++    }
++  }
+ 
+   /**
+    * Return true if this GetDeliveryAttempts_200_response object is equal to o.
+@@ -141,12 +174,12 @@ public class GetDeliveryAttempts200Response {
+     GetDeliveryAttempts200Response getDeliveryAttempts200Response = (GetDeliveryAttempts200Response) o;
+     return Objects.equals(this.message, getDeliveryAttempts200Response.message) &&
+         Objects.equals(this.status, getDeliveryAttempts200Response.status) &&
+-        Objects.equals(this.data, getDeliveryAttempts200Response.data);
++        Objects.equals(this.getWireData(), getDeliveryAttempts200Response.getWireData());
+   }
+ 
+   @Override
+   public int hashCode() {
+-    return Objects.hash(message, status, data);
++    return Objects.hash(message, status, getWireData());
+   }
+ 
+   @Override
+@@ -155,7 +188,7 @@ public class GetDeliveryAttempts200Response {
+     sb.append("class GetDeliveryAttempts200Response {\n");
+     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+-    sb.append("    data: ").append(toIndentedString(data)).append("\n");
++    sb.append("    data: ").append(toIndentedString(getWireData())).append("\n");
+     sb.append("}");
+     return sb.toString();
+   }
+@@ -212,7 +245,12 @@ public class GetDeliveryAttempts200Response {
+ 
+     // add `data` to the URL query string
+     if (getData() != null) {
+-      joiner.add(getData().toUrlQueryString(prefix + "data" + suffix));
++      for (int i = 0; i < getData().size(); i++) {
++        if (getData().get(i) != null) {
++          joiner.add(getData().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sdata%s%s", prefix, suffix,
++          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
++        }
++      }
+     }
+ 
+     return joiner.toString();
+diff --git a/src/main/java/com/getconvoy/models/GetDeliveryAttempts200ResponseAllOfData.java b/src/main/java/com/getconvoy/models/GetDeliveryAttempts200ResponseAllOfData.java
+index e165a4c..6720977 100644
+--- a/src/main/java/com/getconvoy/models/GetDeliveryAttempts200ResponseAllOfData.java
++++ b/src/main/java/com/getconvoy/models/GetDeliveryAttempts200ResponseAllOfData.java
+@@ -159,7 +159,7 @@ public class GetDeliveryAttempts200ResponseAllOfData extends AbstractOpenApiSche
+          */
+         @Override
+         public GetDeliveryAttempts200ResponseAllOfData getNullValue(DeserializationContext ctxt) throws JsonMappingException {
+-            throw new JsonMappingException(ctxt.getParser(), "GetDeliveryAttempts200ResponseAllOfData cannot be null");
++            return null;
+         }
+     }
+ 

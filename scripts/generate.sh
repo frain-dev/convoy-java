@@ -49,6 +49,10 @@ java -jar "$GENERATOR_JAR" generate \
   -o "$tmp/gen" \
   --additional-properties=groupId=io.github.frain-dev,artifactId=convoy,apiPackage=com.getconvoy.api,modelPackage=com.getconvoy.models,invokerPackage=com.getconvoy.client,useJakartaEe=true,hideGenerationTimestamp=true
 
+# Restore released method overloads and the list-shaped response API.
+# Fail if generator output changes enough to invalidate the compatibility patch.
+patch -s -f -F 0 -p1 -d "$tmp/gen" < scripts/preserve-sdk-compatibility.patch
+
 # Mirror only the three generated packages. The hand-written verify package
 # (com/getconvoy/webhook) is a sibling and is never created or removed here.
 # --delete keeps each generated package an exact mirror of generator output.
