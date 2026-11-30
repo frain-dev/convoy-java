@@ -33,14 +33,25 @@ echo "${GENERATOR_SHA256}  ${GENERATOR_JAR}" | shasum -a 256 -c - >/dev/null || 
 
 curl -fsSL "$SPEC_URL" -o "$tmp/openapi3.yaml"
 
+# Name the delivery-attempt array alternative in our temporary input. The
+# native generator cannot compile inline array alternatives in oneOf, but
+# supports named collection models without changing either JSON wire shape.
+java -cp "$GENERATOR_JAR" scripts/NormalizeSpec.java \
+  "$tmp/openapi3.yaml" "$tmp/openapi3.json" "$tmp/templates"
+
 # hideGenerationTimestamp: @Generated annotations must not embed a wall-clock
 # date or every regeneration diffs all 200+ files and "no diff, no PR" breaks.
 java -jar "$GENERATOR_JAR" generate \
-  -i "$tmp/openapi3.yaml" \
+  -i "$tmp/openapi3.json" \
   -g java \
   --library native \
+  -t "$tmp/templates" \
   -o "$tmp/gen" \
   --additional-properties=groupId=io.github.frain-dev,artifactId=convoy,apiPackage=com.getconvoy.api,modelPackage=com.getconvoy.models,invokerPackage=com.getconvoy.client,useJakartaEe=true,hideGenerationTimestamp=true
+
+# Restore released method overloads and the list-shaped response API.
+# Fail if generator output changes enough to invalidate the compatibility patch.
+patch -s -f -F 0 -p1 -d "$tmp/gen" < scripts/preserve-sdk-compatibility.patch
 
 # Mirror only the three generated packages. The hand-written verify package
 # (com/getconvoy/webhook) is a sibling and is never created or removed here.

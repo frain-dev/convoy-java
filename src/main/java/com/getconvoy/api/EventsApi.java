@@ -171,27 +171,12 @@ public class EventsApi {
     return file;
   }
 
-  /**
-   * Batch replay events
-   * This endpoint replays multiple events at once.
-   * @param projectID Project ID (required)
-   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
-   * @param direction  (optional)
-   * @param endDate The end date (optional)
-   * @param endpointId A list of endpoint ids to filter by (optional)
-   * @param idempotencyKey IdempotencyKey to filter by (optional)
-   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
-   * @param perPage The number of items to return per page (optional)
-   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
-   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
-   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
-   * @param sourceId A list of Source IDs to filter the events by. (optional)
-   * @param startDate The start date (optional)
-   * @return BatchReplayEvents200Response
-   * @throws ApiException if fails to make API call
-   */
   public BatchReplayEvents200Response batchReplayEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
-    return batchReplayEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, null);
+    return batchReplayEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
+  }
+
+  public BatchReplayEvents200Response batchReplayEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    return batchReplayEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
   }
 
   /**
@@ -203,10 +188,37 @@ public class EventsApi {
    * @param endDate The end date (optional)
    * @param endpointId A list of endpoint ids to filter by (optional)
    * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
    * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
    * @param perPage The number of items to return per page (optional)
    * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
    * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
+   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
+   * @param sourceId A list of Source IDs to filter the events by. (optional)
+   * @param startDate The start date (optional)
+   * @return BatchReplayEvents200Response
+   * @throws ApiException if fails to make API call
+   */
+  public BatchReplayEvents200Response batchReplayEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
+    return batchReplayEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, null);
+  }
+
+  /**
+   * Batch replay events
+   * This endpoint replays multiple events at once.
+   * @param projectID Project ID (required)
+   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
+   * @param direction  (optional)
+   * @param endDate The end date (optional)
+   * @param endpointId A list of endpoint ids to filter by (optional)
+   * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
+   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
+   * @param perPage The number of items to return per page (optional)
+   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
+   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
    * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
    * @param sourceId A list of Source IDs to filter the events by. (optional)
    * @param startDate The start date (optional)
@@ -214,32 +226,17 @@ public class EventsApi {
    * @return BatchReplayEvents200Response
    * @throws ApiException if fails to make API call
    */
-  public BatchReplayEvents200Response batchReplayEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
-    ApiResponse<BatchReplayEvents200Response> localVarResponse = batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, headers);
+  public BatchReplayEvents200Response batchReplayEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    ApiResponse<BatchReplayEvents200Response> localVarResponse = batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, headers);
     return localVarResponse.getData();
   }
 
-  /**
-   * Batch replay events
-   * This endpoint replays multiple events at once.
-   * @param projectID Project ID (required)
-   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
-   * @param direction  (optional)
-   * @param endDate The end date (optional)
-   * @param endpointId A list of endpoint ids to filter by (optional)
-   * @param idempotencyKey IdempotencyKey to filter by (optional)
-   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
-   * @param perPage The number of items to return per page (optional)
-   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
-   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
-   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
-   * @param sourceId A list of Source IDs to filter the events by. (optional)
-   * @param startDate The start date (optional)
-   * @return ApiResponse&lt;BatchReplayEvents200Response&gt;
-   * @throws ApiException if fails to make API call
-   */
   public ApiResponse<BatchReplayEvents200Response> batchReplayEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
-    return batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, null);
+    return batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
+  }
+
+  public ApiResponse<BatchReplayEvents200Response> batchReplayEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    return batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
   }
 
   /**
@@ -251,10 +248,37 @@ public class EventsApi {
    * @param endDate The end date (optional)
    * @param endpointId A list of endpoint ids to filter by (optional)
    * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
    * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
    * @param perPage The number of items to return per page (optional)
    * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
    * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
+   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
+   * @param sourceId A list of Source IDs to filter the events by. (optional)
+   * @param startDate The start date (optional)
+   * @return ApiResponse&lt;BatchReplayEvents200Response&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<BatchReplayEvents200Response> batchReplayEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
+    return batchReplayEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, null);
+  }
+
+  /**
+   * Batch replay events
+   * This endpoint replays multiple events at once.
+   * @param projectID Project ID (required)
+   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
+   * @param direction  (optional)
+   * @param endDate The end date (optional)
+   * @param endpointId A list of endpoint ids to filter by (optional)
+   * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
+   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
+   * @param perPage The number of items to return per page (optional)
+   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
+   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
    * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
    * @param sourceId A list of Source IDs to filter the events by. (optional)
    * @param startDate The start date (optional)
@@ -262,8 +286,8 @@ public class EventsApi {
    * @return ApiResponse&lt;BatchReplayEvents200Response&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<BatchReplayEvents200Response> batchReplayEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = batchReplayEventsRequestBuilder(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, headers);
+  public ApiResponse<BatchReplayEvents200Response> batchReplayEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = batchReplayEventsRequestBuilder(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -310,7 +334,7 @@ public class EventsApi {
     }
   }
 
-  private HttpRequest.Builder batchReplayEventsRequestBuilder(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder batchReplayEventsRequestBuilder(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectID' is set
     if (projectID == null) {
       throw new ApiException(400, "Missing the required parameter 'projectID' when calling batchReplayEvents");
@@ -334,6 +358,8 @@ public class EventsApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("multi", "endpointId", endpointId));
     localVarQueryParameterBaseName = "idempotencyKey";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("idempotencyKey", idempotencyKey));
+    localVarQueryParameterBaseName = "idempotencyValue";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("idempotencyValue", idempotencyValue));
     localVarQueryParameterBaseName = "next_page_cursor";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("next_page_cursor", nextPageCursor));
     localVarQueryParameterBaseName = "perPage";
@@ -342,6 +368,8 @@ public class EventsApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("prev_page_cursor", prevPageCursor));
     localVarQueryParameterBaseName = "query";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("query", query));
+    localVarQueryParameterBaseName = "queryMode";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("queryMode", queryMode));
     localVarQueryParameterBaseName = "sort";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("sort", sort));
     localVarQueryParameterBaseName = "sourceId";
@@ -374,27 +402,12 @@ public class EventsApi {
     return localVarRequestBuilder;
   }
 
-  /**
-   * Count events matching batch replay filters
-   * This endpoint returns how many events would be affected by a batch replay with the given filters.
-   * @param projectID Project ID (required)
-   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
-   * @param direction  (optional)
-   * @param endDate The end date (optional)
-   * @param endpointId A list of endpoint ids to filter by (optional)
-   * @param idempotencyKey IdempotencyKey to filter by (optional)
-   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
-   * @param perPage The number of items to return per page (optional)
-   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
-   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
-   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
-   * @param sourceId A list of Source IDs to filter the events by. (optional)
-   * @param startDate The start date (optional)
-   * @return CountAffectedEvents200Response
-   * @throws ApiException if fails to make API call
-   */
   public CountAffectedEvents200Response countAffectedEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
-    return countAffectedEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, null);
+    return countAffectedEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
+  }
+
+  public CountAffectedEvents200Response countAffectedEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    return countAffectedEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
   }
 
   /**
@@ -406,10 +419,37 @@ public class EventsApi {
    * @param endDate The end date (optional)
    * @param endpointId A list of endpoint ids to filter by (optional)
    * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
    * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
    * @param perPage The number of items to return per page (optional)
    * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
    * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
+   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
+   * @param sourceId A list of Source IDs to filter the events by. (optional)
+   * @param startDate The start date (optional)
+   * @return CountAffectedEvents200Response
+   * @throws ApiException if fails to make API call
+   */
+  public CountAffectedEvents200Response countAffectedEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
+    return countAffectedEvents(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, null);
+  }
+
+  /**
+   * Count events matching batch replay filters
+   * This endpoint returns how many events would be affected by a batch replay with the given filters.
+   * @param projectID Project ID (required)
+   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
+   * @param direction  (optional)
+   * @param endDate The end date (optional)
+   * @param endpointId A list of endpoint ids to filter by (optional)
+   * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
+   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
+   * @param perPage The number of items to return per page (optional)
+   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
+   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
    * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
    * @param sourceId A list of Source IDs to filter the events by. (optional)
    * @param startDate The start date (optional)
@@ -417,32 +457,17 @@ public class EventsApi {
    * @return CountAffectedEvents200Response
    * @throws ApiException if fails to make API call
    */
-  public CountAffectedEvents200Response countAffectedEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
-    ApiResponse<CountAffectedEvents200Response> localVarResponse = countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, headers);
+  public CountAffectedEvents200Response countAffectedEvents(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    ApiResponse<CountAffectedEvents200Response> localVarResponse = countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, headers);
     return localVarResponse.getData();
   }
 
-  /**
-   * Count events matching batch replay filters
-   * This endpoint returns how many events would be affected by a batch replay with the given filters.
-   * @param projectID Project ID (required)
-   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
-   * @param direction  (optional)
-   * @param endDate The end date (optional)
-   * @param endpointId A list of endpoint ids to filter by (optional)
-   * @param idempotencyKey IdempotencyKey to filter by (optional)
-   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
-   * @param perPage The number of items to return per page (optional)
-   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
-   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
-   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
-   * @param sourceId A list of Source IDs to filter the events by. (optional)
-   * @param startDate The start date (optional)
-   * @return ApiResponse&lt;CountAffectedEvents200Response&gt;
-   * @throws ApiException if fails to make API call
-   */
   public ApiResponse<CountAffectedEvents200Response> countAffectedEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
-    return countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, null);
+    return countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
+  }
+
+  public ApiResponse<CountAffectedEvents200Response> countAffectedEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    return countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
   }
 
   /**
@@ -454,10 +479,37 @@ public class EventsApi {
    * @param endDate The end date (optional)
    * @param endpointId A list of endpoint ids to filter by (optional)
    * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
    * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
    * @param perPage The number of items to return per page (optional)
    * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
    * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
+   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
+   * @param sourceId A list of Source IDs to filter the events by. (optional)
+   * @param startDate The start date (optional)
+   * @return ApiResponse&lt;CountAffectedEvents200Response&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<CountAffectedEvents200Response> countAffectedEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
+    return countAffectedEventsWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, null);
+  }
+
+  /**
+   * Count events matching batch replay filters
+   * This endpoint returns how many events would be affected by a batch replay with the given filters.
+   * @param projectID Project ID (required)
+   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
+   * @param direction  (optional)
+   * @param endDate The end date (optional)
+   * @param endpointId A list of endpoint ids to filter by (optional)
+   * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
+   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
+   * @param perPage The number of items to return per page (optional)
+   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
+   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
    * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
    * @param sourceId A list of Source IDs to filter the events by. (optional)
    * @param startDate The start date (optional)
@@ -465,8 +517,8 @@ public class EventsApi {
    * @return ApiResponse&lt;CountAffectedEvents200Response&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<CountAffectedEvents200Response> countAffectedEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = countAffectedEventsRequestBuilder(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, headers);
+  public ApiResponse<CountAffectedEvents200Response> countAffectedEventsWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = countAffectedEventsRequestBuilder(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -513,7 +565,7 @@ public class EventsApi {
     }
   }
 
-  private HttpRequest.Builder countAffectedEventsRequestBuilder(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder countAffectedEventsRequestBuilder(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectID' is set
     if (projectID == null) {
       throw new ApiException(400, "Missing the required parameter 'projectID' when calling countAffectedEvents");
@@ -537,6 +589,8 @@ public class EventsApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("multi", "endpointId", endpointId));
     localVarQueryParameterBaseName = "idempotencyKey";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("idempotencyKey", idempotencyKey));
+    localVarQueryParameterBaseName = "idempotencyValue";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("idempotencyValue", idempotencyValue));
     localVarQueryParameterBaseName = "next_page_cursor";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("next_page_cursor", nextPageCursor));
     localVarQueryParameterBaseName = "perPage";
@@ -545,6 +599,8 @@ public class EventsApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("prev_page_cursor", prevPageCursor));
     localVarQueryParameterBaseName = "query";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("query", query));
+    localVarQueryParameterBaseName = "queryMode";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("queryMode", queryMode));
     localVarQueryParameterBaseName = "sort";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("sort", sort));
     localVarQueryParameterBaseName = "sourceId";
@@ -1232,27 +1288,12 @@ public class EventsApi {
     return localVarRequestBuilder;
   }
 
-  /**
-   * List all events
-   * This endpoint fetches app events with pagination
-   * @param projectID Project ID (required)
-   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
-   * @param direction  (optional)
-   * @param endDate The end date (optional)
-   * @param endpointId A list of endpoint ids to filter by (optional)
-   * @param idempotencyKey IdempotencyKey to filter by (optional)
-   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
-   * @param perPage The number of items to return per page (optional)
-   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
-   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
-   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
-   * @param sourceId A list of Source IDs to filter the events by. (optional)
-   * @param startDate The start date (optional)
-   * @return GetEventsPaged200Response
-   * @throws ApiException if fails to make API call
-   */
   public GetEventsPaged200Response getEventsPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
-    return getEventsPaged(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, null);
+    return getEventsPaged(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
+  }
+
+  public GetEventsPaged200Response getEventsPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    return getEventsPaged(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
   }
 
   /**
@@ -1264,10 +1305,37 @@ public class EventsApi {
    * @param endDate The end date (optional)
    * @param endpointId A list of endpoint ids to filter by (optional)
    * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
    * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
    * @param perPage The number of items to return per page (optional)
    * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
    * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
+   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
+   * @param sourceId A list of Source IDs to filter the events by. (optional)
+   * @param startDate The start date (optional)
+   * @return GetEventsPaged200Response
+   * @throws ApiException if fails to make API call
+   */
+  public GetEventsPaged200Response getEventsPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
+    return getEventsPaged(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, null);
+  }
+
+  /**
+   * List all events
+   * This endpoint fetches app events with pagination
+   * @param projectID Project ID (required)
+   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
+   * @param direction  (optional)
+   * @param endDate The end date (optional)
+   * @param endpointId A list of endpoint ids to filter by (optional)
+   * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
+   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
+   * @param perPage The number of items to return per page (optional)
+   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
+   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
    * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
    * @param sourceId A list of Source IDs to filter the events by. (optional)
    * @param startDate The start date (optional)
@@ -1275,32 +1343,17 @@ public class EventsApi {
    * @return GetEventsPaged200Response
    * @throws ApiException if fails to make API call
    */
-  public GetEventsPaged200Response getEventsPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
-    ApiResponse<GetEventsPaged200Response> localVarResponse = getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, headers);
+  public GetEventsPaged200Response getEventsPaged(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    ApiResponse<GetEventsPaged200Response> localVarResponse = getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, headers);
     return localVarResponse.getData();
   }
 
-  /**
-   * List all events
-   * This endpoint fetches app events with pagination
-   * @param projectID Project ID (required)
-   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
-   * @param direction  (optional)
-   * @param endDate The end date (optional)
-   * @param endpointId A list of endpoint ids to filter by (optional)
-   * @param idempotencyKey IdempotencyKey to filter by (optional)
-   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
-   * @param perPage The number of items to return per page (optional)
-   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
-   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
-   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
-   * @param sourceId A list of Source IDs to filter the events by. (optional)
-   * @param startDate The start date (optional)
-   * @return ApiResponse&lt;GetEventsPaged200Response&gt;
-   * @throws ApiException if fails to make API call
-   */
   public ApiResponse<GetEventsPaged200Response> getEventsPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
-    return getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, null);
+    return getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate);
+  }
+
+  public ApiResponse<GetEventsPaged200Response> getEventsPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    return getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, null, nextPageCursor, perPage, prevPageCursor, query, null, sort, sourceId, startDate, headers);
   }
 
   /**
@@ -1312,10 +1365,37 @@ public class EventsApi {
    * @param endDate The end date (optional)
    * @param endpointId A list of endpoint ids to filter by (optional)
    * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
    * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
    * @param perPage The number of items to return per page (optional)
    * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
    * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
+   * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
+   * @param sourceId A list of Source IDs to filter the events by. (optional)
+   * @param startDate The start date (optional)
+   * @return ApiResponse&lt;GetEventsPaged200Response&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<GetEventsPaged200Response> getEventsPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate) throws ApiException {
+    return getEventsPagedWithHttpInfo(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, null);
+  }
+
+  /**
+   * List all events
+   * This endpoint fetches app events with pagination
+   * @param projectID Project ID (required)
+   * @param body URL-encoded JSON object matched against the event payload. Combined with query as AND when both are set. (optional)
+   * @param direction  (optional)
+   * @param endDate The end date (optional)
+   * @param endpointId A list of endpoint ids to filter by (optional)
+   * @param idempotencyKey IdempotencyKey to filter by (optional)
+   * @param idempotencyValue Raw value of a source&#39;s single idempotency key location, e.g. a provider delivery ID. List only; pass sourceId if several sources qualify. Not combinable with idempotencyKey. (optional)
+   * @param nextPageCursor A pagination cursor to fetch the next page of a list (optional)
+   * @param perPage The number of items to return per page (optional)
+   * @param prevPageCursor A pagination cursor to fetch the previous page of a list (optional)
+   * @param query Matches event id prefix, idempotency key, event type, and source name. A JSON object uses payload containment, same as body. Text plus JSON ANDs both. (optional)
+   * @param queryMode Set to text to search metadata literally, without interpreting JSON in query. (optional)
    * @param sort Sort order, values are &#x60;ASC&#x60; or &#x60;DESC&#x60;, defaults to &#x60;DESC&#x60; (optional)
    * @param sourceId A list of Source IDs to filter the events by. (optional)
    * @param startDate The start date (optional)
@@ -1323,8 +1403,8 @@ public class EventsApi {
    * @return ApiResponse&lt;GetEventsPaged200Response&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<GetEventsPaged200Response> getEventsPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = getEventsPagedRequestBuilder(projectID, body, direction, endDate, endpointId, idempotencyKey, nextPageCursor, perPage, prevPageCursor, query, sort, sourceId, startDate, headers);
+  public ApiResponse<GetEventsPaged200Response> getEventsPagedWithHttpInfo(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = getEventsPagedRequestBuilder(projectID, body, direction, endDate, endpointId, idempotencyKey, idempotencyValue, nextPageCursor, perPage, prevPageCursor, query, queryMode, sort, sourceId, startDate, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1371,7 +1451,7 @@ public class EventsApi {
     }
   }
 
-  private HttpRequest.Builder getEventsPagedRequestBuilder(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder getEventsPagedRequestBuilder(@jakarta.annotation.Nonnull String projectID, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String direction, @jakarta.annotation.Nullable String endDate, @jakarta.annotation.Nullable List<String> endpointId, @jakarta.annotation.Nullable String idempotencyKey, @jakarta.annotation.Nullable String idempotencyValue, @jakarta.annotation.Nullable String nextPageCursor, @jakarta.annotation.Nullable Integer perPage, @jakarta.annotation.Nullable String prevPageCursor, @jakarta.annotation.Nullable String query, @jakarta.annotation.Nullable String queryMode, @jakarta.annotation.Nullable String sort, @jakarta.annotation.Nullable List<String> sourceId, @jakarta.annotation.Nullable String startDate, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'projectID' is set
     if (projectID == null) {
       throw new ApiException(400, "Missing the required parameter 'projectID' when calling getEventsPaged");
@@ -1395,6 +1475,8 @@ public class EventsApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("multi", "endpointId", endpointId));
     localVarQueryParameterBaseName = "idempotencyKey";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("idempotencyKey", idempotencyKey));
+    localVarQueryParameterBaseName = "idempotencyValue";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("idempotencyValue", idempotencyValue));
     localVarQueryParameterBaseName = "next_page_cursor";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("next_page_cursor", nextPageCursor));
     localVarQueryParameterBaseName = "perPage";
@@ -1403,6 +1485,8 @@ public class EventsApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("prev_page_cursor", prevPageCursor));
     localVarQueryParameterBaseName = "query";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("query", query));
+    localVarQueryParameterBaseName = "queryMode";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("queryMode", queryMode));
     localVarQueryParameterBaseName = "sort";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("sort", sort));
     localVarQueryParameterBaseName = "sourceId";
