@@ -54,6 +54,7 @@ import com.getconvoy.client.ApiClient;
   ModelsSubscriptionResponse.JSON_PROPERTY_ENDPOINT_METADATA,
   ModelsSubscriptionResponse.JSON_PROPERTY_FILTER_CONFIG,
   ModelsSubscriptionResponse.JSON_PROPERTY_FUNCTION,
+  ModelsSubscriptionResponse.JSON_PROPERTY_HAS_EVENT_TYPE_FILTERS,
   ModelsSubscriptionResponse.JSON_PROPERTY_NAME,
   ModelsSubscriptionResponse.JSON_PROPERTY_PROJECT_ID,
   ModelsSubscriptionResponse.JSON_PROPERTY_RATE_LIMIT_CONFIG,
@@ -90,6 +91,10 @@ public class ModelsSubscriptionResponse {
 
   public static final String JSON_PROPERTY_FUNCTION = "function";
   private JsonNullable<String> function = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_HAS_EVENT_TYPE_FILTERS = "has_event_type_filters";
+  @jakarta.annotation.Nullable
+  private Boolean hasEventTypeFilters;
 
   public static final String JSON_PROPERTY_NAME = "name";
   @jakarta.annotation.Nullable
@@ -363,6 +368,30 @@ public class ModelsSubscriptionResponse {
   }
 
 
+  public ModelsSubscriptionResponse hasEventTypeFilters(@jakarta.annotation.Nullable Boolean hasEventTypeFilters) {
+    this.hasEventTypeFilters = hasEventTypeFilters;
+    return this;
+  }
+
+  /**
+   * HasEventTypeFilters indicates whether the subscription list found a configured per-event-type rule.
+   * @return hasEventTypeFilters
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_HAS_EVENT_TYPE_FILTERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getHasEventTypeFilters() {
+    return hasEventTypeFilters;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HAS_EVENT_TYPE_FILTERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHasEventTypeFilters(@jakarta.annotation.Nullable Boolean hasEventTypeFilters) {
+    this.hasEventTypeFilters = hasEventTypeFilters;
+  }
+
+
   public ModelsSubscriptionResponse name(@jakarta.annotation.Nullable String name) {
     this.name = name;
     return this;
@@ -599,6 +628,7 @@ public class ModelsSubscriptionResponse {
         equalsNullable(this.endpointMetadata, modelsSubscriptionResponse.endpointMetadata) &&
         equalsNullable(this.filterConfig, modelsSubscriptionResponse.filterConfig) &&
         equalsNullable(this.function, modelsSubscriptionResponse.function) &&
+        Objects.equals(this.hasEventTypeFilters, modelsSubscriptionResponse.hasEventTypeFilters) &&
         Objects.equals(this.name, modelsSubscriptionResponse.name) &&
         Objects.equals(this.projectId, modelsSubscriptionResponse.projectId) &&
         equalsNullable(this.rateLimitConfig, modelsSubscriptionResponse.rateLimitConfig) &&
@@ -615,7 +645,7 @@ public class ModelsSubscriptionResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(alertConfig), createdAt, hashCodeNullable(deletedAt), deliveryMode, hashCodeNullable(deviceMetadata), hashCodeNullable(endpointMetadata), hashCodeNullable(filterConfig), hashCodeNullable(function), name, projectId, hashCodeNullable(rateLimitConfig), hashCodeNullable(retryConfig), hashCodeNullable(sourceMetadata), type, uid, updatedAt);
+    return Objects.hash(hashCodeNullable(alertConfig), createdAt, hashCodeNullable(deletedAt), deliveryMode, hashCodeNullable(deviceMetadata), hashCodeNullable(endpointMetadata), hashCodeNullable(filterConfig), hashCodeNullable(function), hasEventTypeFilters, name, projectId, hashCodeNullable(rateLimitConfig), hashCodeNullable(retryConfig), hashCodeNullable(sourceMetadata), type, uid, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -637,6 +667,7 @@ public class ModelsSubscriptionResponse {
     sb.append("    endpointMetadata: ").append(toIndentedString(endpointMetadata)).append("\n");
     sb.append("    filterConfig: ").append(toIndentedString(filterConfig)).append("\n");
     sb.append("    function: ").append(toIndentedString(function)).append("\n");
+    sb.append("    hasEventTypeFilters: ").append(toIndentedString(hasEventTypeFilters)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    projectId: ").append(toIndentedString(projectId)).append("\n");
     sb.append("    rateLimitConfig: ").append(toIndentedString(rateLimitConfig)).append("\n");
@@ -727,6 +758,11 @@ public class ModelsSubscriptionResponse {
     // add `function` to the URL query string
     if (getFunction() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sfunction%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getFunction()))));
+    }
+
+    // add `has_event_type_filters` to the URL query string
+    if (getHasEventTypeFilters() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%shas_event_type_filters%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHasEventTypeFilters()))));
     }
 
     // add `name` to the URL query string
