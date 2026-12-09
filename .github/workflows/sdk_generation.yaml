@@ -262,9 +262,30 @@ jobs:
           # here: the approval is pinned to the validated commit_id and
           # dismiss_stale_reviews dismisses it on any later push, so
           # auto-merge fail-closes back to human review.
-          enabled=$(GH_TOKEN="$APP_TOKEN" gh pr view "$pr" --json autoMergeRequest --jq '.autoMergeRequest != null')
-          if [ "$enabled" = "true" ]; then
-            echo "Auto-merge already enabled on PR #$pr."
-          else
-            GH_TOKEN="$MERGE_TOKEN" gh pr merge "$pr" --auto --squash
-          fi
+          # A transient GitHub error can happen after the merge request was
+          # accepted. Re-read the PR before each retry and after the last error.
+          for attempt in {1..4}; do
+            if [ "$attempt" -gt 1 ]; then
+              sleep 5
+            fi
+            if ! current=$(GH_TOKEN="$APP_TOKEN" gh pr view "$pr" --json headRefOid,state,autoMergeRequest); then
+              continue
+            fi
+            if [ "$(jq -r '.state' <<< "$current")" != "OPEN" ]; then
+              echo "PR #$pr is no longer open."
+              exit 0
+            fi
+            if [ "$(jq -r '.headRefOid' <<< "$current")" != "$head_sha" ]; then
+              echo "PR #$pr moved off $head_sha. Leaving its new head for review."
+              exit 0
+            fi
+            if jq -e '.autoMergeRequest != null' <<< "$current" >/dev/null; then
+              echo "Auto-merge already enabled on PR #$pr."
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ] && GH_TOKEN="$MERGE_TOKEN" gh pr merge "$pr" --auto --squash --match-head-commit "$head_sha"; then
+              exit 0
+            fi
+          done
+          echo "::error::Could not enable or confirm auto-merge for PR #$pr after retries."
+          exit 1
